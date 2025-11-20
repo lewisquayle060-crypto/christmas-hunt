@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>The Muppet Christmas Carol – Treasure Hunt</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --green: #1c7c54;
+      --red: #c62828;
+      --gold: #fdd835;
+      --dark: #0c1b2a;
+      --snow: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #253b70 0, #050814 55%);
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle, var(--snow) 2px, transparent 3px),
+        radial-gradient(circle, var(--snow) 2px, transparent 3px),
+        radial-gradient(circle, var(--snow) 2px, transparent 3px);
+      background-size: 200px 200px, 300px 300px, 250px 250px;
+      background-position: 0 0, 50px -50px, -50px 25px;
+      animation: snow 12s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes snow {
+      0% {
+        background-position: 0 0, 50px -50px, -50px 25px;
+      }
+      100% {
+        background-position: 0 600px, 50px 550px, -50px 575px;
+      }
+    }
+
+    .card {
+      position: relative;
+      max-width: 480px;
+      width: 90%;
+      padding: 2.5rem 2rem 2.75rem;
+      border-radius: 1.75rem;
+      background: linear-gradient(145deg, rgba(7, 33, 58, 0.95), rgba(8, 56, 40, 0.95));
+      box-shadow:
+        0 0 0 2px rgba(255, 255, 255, 0.08),
+        0 24px 60px rgba(0, 0, 0, 0.7);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* Stage curtains */
+    .curtain {
+      position: absolute;
+      top: -40px;
+      width: 45%;
+      height: 160px;
+      background: radial-gradient(circle at top, #ffe082 0, var(--red) 35%, #6d0000 100%);
+      border-bottom-left-radius: 100%;
+      border-bottom-right-radius: 100%;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+      z-index: -1;
+    }
+
+    .curtain.left {
+      left: -40px;
+      transform: rotate(-8deg);
+    }
+
+    .curtain.right {
+      right: -40px;
+      transform: rotate(8deg);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 1.5rem;
+      border-radius: 1.25rem;
+      border: 2px solid rgba(253, 216, 53, 0.7);
+      box-shadow: 0 0 20px rgba(253, 216, 53, 0.3);
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .badge span {
+      font-size: 0.9rem;
+    }
+
+    .title {
+      font-size: clamp(1.9rem, 5vw, 2.4rem);
+      line-height: 1.15;
+      margin-bottom: 0.7rem;
+      text-shadow:
+        0 0 10px rgba(0, 0, 0, 0.8),
+        0 0 25px rgba(253, 216, 53, 0.3);
+    }
+
+    .title-highlight {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      opacity: 0.9;
+      margin-bottom: 1.7rem;
+    }
+
+    /* Ornamental “Muppet” silhouette style circle */
+    .ornament {
+      position: relative;
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 1.8rem;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 20%, #8cffc1 0, #007e4a 40%, #00291a 100%);
+      box-shadow:
+        0 0 0 4px rgba(5, 23, 15, 0.9),
+        0 18px 40px rgba(0, 0, 0, 0.9),
+        0 0 40px rgba(140, 255, 193, 0.55);
+      overflow: hidden;
+    }
+
+    .ornament::before {
+      /* Hat */
+      content: "";
+      position: absolute;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90px;
+      height: 46px;
+      background:
+        linear-gradient(to bottom, #222 0, #444 100%);
+      border-radius: 999px 999px 60px 60px;
+      box-shadow: 0 6px 10px rgba(0, 0, 0, 0.7);
+    }
+
+    .ornament::after {
+      /* Scarf */
+      content: "";
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) rotate(4deg);
+      width: 100px;
+      height: 26px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--red), #df4a4a, var(--red));
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+    }
+
+    .muppet-shape {
+      position: absolute;
+      inset: 36px 30px 40px;
+      border-radius: 55% 55% 60% 60%;
+      background: radial-gradient(circle at 30% 30%, #74ffb0 0, #0b5a32 60%, #01301a 100%);
+      box-shadow:
+        0 0 25px rgba(0, 0, 0, 0.6),
+        0 0 30px rgba(0, 0, 0, 0.8);
+    }
+
+    .muppet-shape::before,
+    .muppet-shape::after {
+      /* Eyes */
+      content: "";
+      position: absolute;
+      top: 25px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 6px rgba(0, 0, 0, 0.7);
+    }
+
+    .muppet-shape::before {
+      left: 26px;
+    }
+
+    .muppet-shape::after {
+      right: 26px;
+    }
+
+    .nose {
+      position: absolute;
+      top: 42px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 14px;
+      border-radius: 999px;
+      background: #ffe082;
+      box-shadow: 0 0 6px rgba(0, 0, 0, 0.7);
+    }
+
+    .mouth {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 64px;
+      height: 32px;
+      border-radius: 0 0 64px 64px;
+      border: 3px solid #000;
+      border-top: 0;
+      background: radial-gradient(circle at 50% 10%, #ff5252 0, #b71c1c 70%);
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.7);
+    }
+
+    .info {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      margin-bottom: 1.6rem;
+    }
+
+    .info strong {
+      color: var(--gold);
+    }
+
+    .tagline {
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+
+    .sparkles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .sparkles span {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px rgba(253, 216, 53, 0.9);
+      opacity: 0.85;
+      animation: twinkle 3s ease-in-out infinite alternate;
+    }
+
+    .sparkles span:nth-child(1) {
+      top: 18%;
+      left: 8%;
+      animation-delay: 0.2s;
+    }
+
+    .sparkles span:nth-child(2) {
+      top: 10%;
+      right: 12%;
+      animation-delay: 1s;
+    }
+
+    .sparkles span:nth-child(3) {
+      bottom: 12%;
+      left: 16%;
+      animation-delay: 1.8s;
+    }
+
+    .sparkles span:nth-child(4) {
+      bottom: 16%;
+      right: 10%;
+      animation-delay: 0.6s;
+    }
+
+    @keyframes twinkle {
+      0% {
+        transform: scale(0.7);
+        opacity: 0.4;
+      }
+      100% {
+        transform: scale(1.1);
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 2rem 1.4rem 2.4rem;
+      }
+      .ornament {
+        width: 130px;
+        height: 130px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow"></div>
+
+  <main class="card">
+    <div class="curtain left"></div>
+    <div class="curtain right"></div>
+    <div class="sparkles">
+      <span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="badge">
+      🎄 <span>Christmas Movie Clue</span>
+    </div>
+
+    <h1 class="title">
+      <span class="title-highlight">The Muppet</span><br />
+      Christmas Carol
+    </h1>
+
+    <p class="subtitle">
+      You’ve scanned the QR and discovered this stop on the trail.
+    </p>
+
+    <div class="ornament" aria-hidden="true">
+      <div class="muppet-shape">
+        <div class="nose"></div>
+        <div class="mouth"></div>
+      </div>
+    </div>
+
+    <p class="info">
+      This clue’s movie is <strong>The Muppet Christmas Carol</strong> – a festive
+      twist on the classic Dickens story, filled with music, comedy, and Christmas spirit.
+    </p>
+
+    <p class="tagline">
+      Remember this title for your treasure hunt sheet!
+    </p>
+  </main>
+</body>
+</html>
